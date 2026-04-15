@@ -1,0 +1,17 @@
+這次修改的重點說明：
+
+remaining_time: 這是關鍵。你現在可以在車子每跑完一段路、或是每到一個點時，傳入扣除後的剩餘時間。
+unvisited: 改由外部傳入。這樣當車子跑完一段路徑後，你可以在主程式將這些點從 unvisited 集合中移除。
+node_scores: 預先計算好的分數圖。
+
+即時反應 (Dynamic Adjustment)：
+原本的 code 是一個 while 迴圈跑到底，直到算完所有路徑。現在這個版本建議放在你的車子主迴圈內：
+呼叫 strategy_pacman 得到 best_path。
+將 best_path 轉換成動作指令給馬達。
+
+完成後，更新 current_node、current_dir 與 remaining_time。
+重複上述步驟，直到時間結束或沒點可跑。
+
+穩定性調整：
+在緊急模式中，我加了一點點分數權重 (path_score * 0.01)。
+這是為了防止當兩個點距離一樣近時，車子會隨機亂選；加了這個權重後，它會在距離一樣近時，優先選分數高一點點的。
